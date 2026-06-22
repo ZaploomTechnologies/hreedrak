@@ -242,8 +242,11 @@ export const allProducts = [
     categorySlug: 'vacuum-blood-collection-tubes',
     categoryName: 'Vacuum Blood Collection Tube',
     name: 'Sodium Citrate 3.2',
-    image: '',
-    images: [''],
+    image: '/productImage/vaccum_tubes/vaccum_sodium_citrate_3.2.jpeg',
+    images: [
+      '/productImage/vaccum_tubes/vaccum_sodium_citrate_3.2.jpeg',
+      '/productImage/vaccum_tubes/vaccum_sodium_citrate_3.2_2.jpeg',
+    ],
     price: '₹2.75 – 4.00',
     capColor: '#1D4ED8',
     bodyColor: '#3B82F6',
