@@ -1,7 +1,9 @@
+import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 import { Link } from 'react-router-dom'
 import { allProducts } from '../data/products'
 
-const placeholderImg = '/elementor-placeholder-image.png'
+const placeholderImg = '/elementor-placeholder-image.webp'
 
 const categories = [
   'Vacuum Blood Collection Tube',
@@ -23,6 +25,7 @@ const Catalogue = () => {
 
   return (
     <main className="min-h-screen bg-white">
+      <SEOMeta {...pages['/catalogue']} canonical="/catalogue" />
       {/* Action Bar — Hidden during print */}
       <div className="no-print bg-[#034DA2] py-4 shadow-lg sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
@@ -63,7 +66,7 @@ const Catalogue = () => {
               </p>
               <p className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#034DA2]"></span>
-                Website: www.hreedrakbioscience.com
+                Website: www.hreedrak.com
               </p>
             </div>
           </div>
@@ -100,7 +103,7 @@ const Catalogue = () => {
                     {/* Product Image */}
                     <div className="w-full md:w-auto flex justify-center print:w-[30%]">
                       <div className="relative group w-full max-w-72 aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm print:p-0 print:border-none print:shadow-none print:rounded-none">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={product.image || placeholderImg}
                           alt={product.name}
                           className="w-full h-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
@@ -178,7 +181,7 @@ const Catalogue = () => {
             </div>
             <div className="text-left md:text-right">
               <p className="text-[10px] text-gray-400 font-bold mb-1">DOWNLOADED FROM</p>
-              <p className="text-lg font-black text-[#034DA2] tracking-tighter">WWW.HREEDRAKBIOSCIENCE.COM</p>
+              <p className="text-lg font-black text-[#034DA2] tracking-tighter">WWW.HREEDRAK.COM</p>
             </div>
           </div>
         </div>

@@ -93,7 +93,7 @@ const LanguageSwitcher = () => {
           <div className="p-3 border-b border-gray-100">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input
+              <input aria-label="Search language"
                 type="text"
                 placeholder="Search language..."
                 value={searchQuery}

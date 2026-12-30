@@ -1,10 +1,12 @@
 import { useState, useLayoutEffect, useEffect, useRef } from 'react'
-import { Link, useParams, Navigate } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { findProduct, getRelatedProducts } from '../../data/products'
+import NotFound from '../NotFound'
 import SEOMeta from '../../components/SEO/SEOMeta'
+import { productMetaTitle, productDescription, productImage, productJsonLd, productPath } from '../../data/seo'
 import ProductCard from '../../components/Products/ProductCard'
 
-const placeholderImg = '/elementor-placeholder-image.png'
+const placeholderImg = '/elementor-placeholder-image.webp'
 
 /* ── Palette ─────────────────────────────────────────────────────
    PRIMARY  #034DA2   FONT  #231F20   ACCENT  #ED1B24
@@ -75,7 +77,7 @@ const ProductDetail = () => {
     setShowShare(false)
   }
 
-  if (!product) return <Navigate to="/404" replace />
+  if (!product) return <NotFound />
 
   const related    = getRelatedProducts(categorySlug, productSlug)
   const categoryPath = `/products/${categorySlug}`
@@ -135,22 +137,6 @@ const ProductDetail = () => {
     closeModal()
   }
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type':    'Product',
-    name:       product.name,
-    image:      `https://www.hreedrakbioscience.com${product.image}`,
-    description: product.description,
-    brand:      { '@type': 'Brand', name: 'Hreedrak Bioscience' },
-    offers: {
-      '@type':        'Offer',
-      priceCurrency:  'INR',
-      price:          product.price.replace(/[₹\s]/g, '').split('–')[0],
-      availability:   'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: 'Hreedrak Bioscience Private Limited' },
-    },
-  }
-
   /* ── field style helper ── */
   const fieldCls = (err) =>
     `w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none transition-colors ${
@@ -160,11 +146,11 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <SEOMeta
-        title={product.name}
-        description={`Buy ${product.name} from Hreedrak Bioscience. CDSCO certified, CE marked, manufactured in ISO 7 clean room, Surat, India.`}
-        canonical={`/products/${categorySlug}/${productSlug}`}
-        ogImage={`https://www.hreedrakbioscience.com${product.image}`}
-        structuredData={structuredData}
+        title={productMetaTitle(product)}
+        description={productDescription(product)}
+        canonical={productPath(product)}
+        ogImage={productImage(product)}
+        structuredData={productJsonLd(product)}
       />
 
       {/* ── Breadcrumb ── */}
@@ -355,7 +341,7 @@ const ProductDetail = () => {
                         style={{ backgroundColor: '#EEF3FA', borderColor: '#C5D6F0' }}
                         onClick={() => setActiveImg(i + 1)}
                       >
-                        <img 
+                        <img loading="lazy" decoding="async" 
                           src={img || placeholderImg} 
                           alt={product.name} 
                           className="w-full h-full object-cover" 
@@ -392,7 +378,7 @@ const ProductDetail = () => {
                     className="group bg-white border border-gray-100 rounded-2xl p-5 flex flex-col items-center hover:shadow-xl hover:border-primary/20 transition-all duration-300"
                   >
                     <div className="h-36 w-full rounded-xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-105" style={{ backgroundColor: '#F8FAFC' }}>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={p.image || placeholderImg} 
                         alt={p.name} 
                         className="h-24 w-auto object-contain" 
@@ -463,7 +449,7 @@ const ProductDetail = () => {
               <div className="sm:w-48 border-r border-gray-200 p-4 flex flex-col items-center justify-center gap-3" style={{ backgroundColor: '#EEF3FA' }}>
                 <p className="text-sm font-semibold text-center leading-snug" style={{ color: FONT }}>{product.name}</p>
                 <div className="w-28 h-28 flex items-center justify-center">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={product.image || placeholderImg} 
                     alt={product.name} 
                     className="h-24 w-auto object-contain" 
@@ -485,9 +471,9 @@ const ProductDetail = () => {
                 <form onSubmit={handleModalSubmit} noValidate className="p-5 space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs mb-1 block" style={{ color: GRAY }}>Quantity <span style={{ color: ACCENT }}>*</span></label>
-                      <input name="quantity" value={modalForm.quantity} onChange={handleModalChange} placeholder="Quantity" className={fieldCls(modalErrors.quantity)} />
-                      {modalErrors.quantity && <p className="mt-1 text-xs text-red-500">{modalErrors.quantity}</p>}
+                      <label htmlFor="productdetail-field-1" className="text-xs mb-1 block" style={{ color: GRAY }}>Quantity <span style={{ color: ACCENT }}>*</span></label>
+                      <input id="productdetail-field-1" name="quantity" value={modalForm.quantity} onChange={handleModalChange} placeholder="Quantity" className={fieldCls(modalErrors.quantity)} />
+                      {modalErrors.quantity && <p role="alert" className="mt-1 text-xs text-red-500">{modalErrors.quantity}</p>}
                     </div>
                     <div>
                       <label className="text-xs mb-1 block" style={{ color: GRAY }}>Unit</label>
@@ -495,21 +481,21 @@ const ProductDetail = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs mb-1 block" style={{ color: GRAY }}>Mobile No. <span style={{ color: ACCENT }}>*</span></label>
+                    <label htmlFor="productdetail-field-3" className="text-xs mb-1 block" style={{ color: GRAY }}>Mobile No. <span style={{ color: ACCENT }}>*</span></label>
                     <div className="flex gap-2">
-                      <select className="border border-gray-200 rounded-lg px-2 py-2.5 text-sm focus:outline-none bg-white">
+                      <select aria-label="Country code" className="border border-gray-200 rounded-lg px-2 py-2.5 text-sm focus:outline-none bg-white">
                         <option>IN +91</option>
                       </select>
                       <div className="flex-1">
-                        <input name="mobile" value={modalForm.mobile} onChange={handleModalChange} placeholder="Enter Mobile No." className={fieldCls(modalErrors.mobile)} />
-                        {modalErrors.mobile && <p className="mt-1 text-xs text-red-500">{modalErrors.mobile}</p>}
+                        <input id="productdetail-field-3" name="mobile" value={modalForm.mobile} onChange={handleModalChange} placeholder="Enter Mobile No." className={fieldCls(modalErrors.mobile)} />
+                        {modalErrors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{modalErrors.mobile}</p>}
                       </div>
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs mb-1 block" style={{ color: GRAY }}>Email <span className="text-gray-400 font-normal">(Optional)</span></label>
-                    <input name="email" type="email" value={modalForm.email} onChange={handleModalChange} placeholder="Enter Email Address" className={fieldCls(modalErrors.email)} />
-                    {modalErrors.email && <p className="mt-1 text-xs text-red-500">{modalErrors.email}</p>}
+                    <label htmlFor="productdetail-field-4" className="text-xs mb-1 block" style={{ color: GRAY }}>Email <span className="text-gray-400 font-normal">(Optional)</span></label>
+                    <input id="productdetail-field-4" name="email" type="email" value={modalForm.email} onChange={handleModalChange} placeholder="Enter Email Address" className={fieldCls(modalErrors.email)} />
+                    {modalErrors.email && <p role="alert" className="mt-1 text-xs text-red-500">{modalErrors.email}</p>}
                   </div>
                   <button type="submit" className="w-full text-white text-sm font-semibold py-3 rounded-lg transition-opacity hover:opacity-90" style={{ backgroundColor: PRIMARY }}>
                     Send Enquiry

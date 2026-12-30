@@ -1,3 +1,5 @@
+import SEOMeta from '../../../components/SEO/SEOMeta'
+import { pages } from '../../../data/seo'
 import { Link } from 'react-router-dom'
 import { getProductsByCategory } from '../../../data/products'
 import ProductCard from '../../../components/Products/ProductCard'
@@ -7,6 +9,7 @@ const microPediatricProducts = getProductsByCategory('micro-pediatric-tubes')
 const MicroPediatricTubes = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <SEOMeta {...pages['/products/micro-pediatric-tubes']} canonical="/products/micro-pediatric-tubes" />
 
       {/* Hero Banner */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #034DA2 0%, #023585 55%, #231F20 100%)' }}>

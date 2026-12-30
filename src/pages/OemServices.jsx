@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 
 const OemServices = () => {
   const [showModal, setShowModal] = useState(false)
@@ -74,11 +75,7 @@ const OemServices = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <SEOMeta
-        title="OEM Blood Collection Tube Manufacturing Services"
-        description="Custom OEM manufacturing of blood collection tubes by Hreedrak Bioscience. ISO 7 clean room, CE marked, CDSCO certified. Custom branding, packaging, and specifications available."
-        canonical="/oem-services"
-      />
+      <SEOMeta {...pages['/oem-services']} canonical="/oem-services" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #034DA2 0%, #023585 55%, #231F20 100%)' }}>
         <div className="absolute top-0 right-0 w-72 h-72 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" style={{ backgroundColor: '#ffffff07' }} />
@@ -177,8 +174,8 @@ const OemServices = () => {
           <form onSubmit={handleOemSubmit} noValidate className="max-w-2xl mx-auto space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm text-gray-600 mb-1">Name <span className="text-red-500">*</span></label>
-                <input
+                <label htmlFor="oemservices-field-1" className="block text-sm text-gray-600 mb-1">Name <span className="text-red-500">*</span></label>
+                <input id="oemservices-field-1"
                   type="text"
                   name="name"
                   value={oemForm.name}
@@ -186,11 +183,11 @@ const OemServices = () => {
                   placeholder="Name"
                   className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary ${oemErrors.name ? 'border-red-400' : 'border-gray-300'}`}
                 />
-                {oemErrors.name && <p className="mt-1 text-xs text-red-500">{oemErrors.name}</p>}
+                {oemErrors.name && <p role="alert" className="mt-1 text-xs text-red-500">{oemErrors.name}</p>}
               </div>
               <div>
-                <label className="block text-sm text-gray-600 mb-1">Email <span className="text-gray-400">(Optional)</span></label>
-                <input
+                <label htmlFor="oemservices-field-2" className="block text-sm text-gray-600 mb-1">Email <span className="text-gray-400">(Optional)</span></label>
+                <input id="oemservices-field-2"
                   type="email"
                   name="email"
                   value={oemForm.email}
@@ -198,15 +195,15 @@ const OemServices = () => {
                   placeholder="Email"
                   className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary ${oemErrors.email ? 'border-red-400' : 'border-gray-300'}`}
                 />
-                {oemErrors.email && <p className="mt-1 text-xs text-red-500">{oemErrors.email}</p>}
+                {oemErrors.email && <p role="alert" className="mt-1 text-xs text-red-500">{oemErrors.email}</p>}
               </div>
             </div>
             <div>
-              <label className="block text-sm text-gray-600 mb-1">Mobile No. <span className="text-red-500">*</span></label>
+              <label htmlFor="oemservices-field-3" className="block text-sm text-gray-600 mb-1">Mobile No. <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
                 <span className="border border-gray-300 rounded px-3 py-2 text-sm text-gray-600 bg-gray-50">+91</span>
                 <div className="flex-1">
-                  <input
+                  <input id="oemservices-field-3"
                     type="tel"
                     name="mobile"
                     value={oemForm.mobile}
@@ -214,20 +211,20 @@ const OemServices = () => {
                     placeholder="Enter Mobile No."
                     className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary ${oemErrors.mobile ? 'border-red-400' : 'border-gray-300'}`}
                   />
-                  {oemErrors.mobile && <p className="mt-1 text-xs text-red-500">{oemErrors.mobile}</p>}
+                  {oemErrors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{oemErrors.mobile}</p>}
                 </div>
               </div>
             </div>
             <div>
-              <label className="block text-sm text-gray-600 mb-1">Requirement Details <span className="text-red-500">*</span></label>
-              <textarea
+              <label htmlFor="oemservices-field-4" className="block text-sm text-gray-600 mb-1">Requirement Details <span className="text-red-500">*</span></label>
+              <textarea id="oemservices-field-4"
                 name="requirement"
                 value={oemForm.requirement}
                 onChange={handleOemChange}
                 rows={4}
                 className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none ${oemErrors.requirement ? 'border-red-400' : 'border-gray-300'}`}
               />
-              {oemErrors.requirement && <p className="mt-1 text-xs text-red-500">{oemErrors.requirement}</p>}
+              {oemErrors.requirement && <p role="alert" className="mt-1 text-xs text-red-500">{oemErrors.requirement}</p>}
             </div>
             <div className="text-center">
               <button type="submit" className="bg-primary hover:bg-primary-dark text-white font-semibold px-10 py-2.5 rounded transition-colors text-sm">
@@ -282,15 +279,15 @@ const OemServices = () => {
                 <form onSubmit={handleModalSubmit} noValidate className="p-5 space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs text-gray-500 mb-1 block">Quantity <span className="text-red-500">*</span></label>
-                      <input
+                      <label htmlFor="oemservices-field-5" className="text-xs text-gray-500 mb-1 block">Quantity <span className="text-red-500">*</span></label>
+                      <input id="oemservices-field-5"
                         name="quantity"
                         value={modalForm.quantity}
                         onChange={handleModalChange}
                         placeholder="Quantity"
                         className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary ${modalErrors.quantity ? 'border-red-400' : 'border-gray-300'}`}
                       />
-                      {modalErrors.quantity && <p className="mt-1 text-xs text-red-500">{modalErrors.quantity}</p>}
+                      {modalErrors.quantity && <p role="alert" className="mt-1 text-xs text-red-500">{modalErrors.quantity}</p>}
                     </div>
                     <div>
                       <label className="text-xs text-gray-500 mb-1 block">Measurement Units</label>
@@ -301,20 +298,20 @@ const OemServices = () => {
                   </div>
 
                   <div>
-                    <label className="text-xs text-gray-500 mb-1 block">Mobile No. <span className="text-red-500">*</span></label>
+                    <label htmlFor="oemservices-field-7" className="text-xs text-gray-500 mb-1 block">Mobile No. <span className="text-red-500">*</span></label>
                     <div className="flex gap-2">
-                      <select className="border border-gray-300 rounded px-2 py-2 text-sm focus:outline-none focus:border-primary bg-white">
+                      <select aria-label="Country code" className="border border-gray-300 rounded px-2 py-2 text-sm focus:outline-none focus:border-primary bg-white">
                         <option>IN +91</option>
                       </select>
                       <div className="flex-1">
-                        <input
+                        <input id="oemservices-field-7"
                           name="mobile"
                           value={modalForm.mobile}
                           onChange={handleModalChange}
                           placeholder="Enter Mobile No."
                           className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-primary ${modalErrors.mobile ? 'border-red-400' : 'border-gray-300'}`}
                         />
-                        {modalErrors.mobile && <p className="mt-1 text-xs text-red-500">{modalErrors.mobile}</p>}
+                        {modalErrors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{modalErrors.mobile}</p>}
                       </div>
                     </div>
                   </div>

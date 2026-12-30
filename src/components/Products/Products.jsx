@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
-const placeholderImg = '/elementor-placeholder-image.png'
+const placeholderImg = '/elementor-placeholder-image.webp'
 
 const productCategories = {
   vacuum: [
@@ -104,7 +104,7 @@ function InquireModal({ product, onClose }) {
               <span className="text-gray-800">{product.name}</span>
             </div>
             <div className="flex-1 flex items-center justify-center">
-              <img
+              <img loading="lazy" decoding="async"
                 src={product.image || placeholderImg}
                 alt={product.name}
                 className="h-44 w-auto object-contain"
@@ -126,15 +126,15 @@ function InquireModal({ product, onClose }) {
               {/* Quantity + Unit row */}
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className="block text-xs text-gray-600 mb-1">Quantity <span className="text-red-500">*</span></label>
-                  <input
+                  <label htmlFor="products-field-1" className="block text-xs text-gray-600 mb-1">Quantity <span className="text-red-500">*</span></label>
+                  <input id="products-field-1"
                     type="number"
                     placeholder="Quantity"
                     value={quantity}
                     onChange={(e) => { setQuantity(e.target.value); setErrors((p) => ({ ...p, quantity: '' })) }}
                     className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-[#034DA2] ${errors.quantity ? 'border-red-400' : 'border-gray-300'}`}
                   />
-                  {errors.quantity && <p className="mt-1 text-xs text-red-500">{errors.quantity}</p>}
+                  {errors.quantity && <p role="alert" className="mt-1 text-xs text-red-500">{errors.quantity}</p>}
                 </div>
                 <div className="flex-1">
                   <label className="block text-xs text-gray-600 mb-1">Measurement Units</label>
@@ -146,9 +146,9 @@ function InquireModal({ product, onClose }) {
 
               {/* Mobile */}
               <div>
-                <label className="block text-xs text-gray-600 mb-1">Mobile No. <span className="text-red-500">*</span></label>
+                <label htmlFor="products-field-3" className="block text-xs text-gray-600 mb-1">Mobile No. <span className="text-red-500">*</span></label>
                 <div className="flex gap-2">
-                  <select
+                  <select aria-label="Country code"
                     value={countryCode}
                     onChange={(e) => setCountryCode(e.target.value)}
                     className="border border-gray-300 rounded px-2 py-2 text-sm focus:outline-none focus:border-[#034DA2] bg-white"
@@ -158,29 +158,29 @@ function InquireModal({ product, onClose }) {
                     ))}
                   </select>
                   <div className="flex-1">
-                    <input
+                    <input id="products-field-3"
                       type="tel"
                       placeholder="Enter Mobile No."
                       value={mobile}
                       onChange={(e) => { setMobile(e.target.value); setErrors((p) => ({ ...p, mobile: '' })) }}
                       className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-[#034DA2] ${errors.mobile ? 'border-red-400' : 'border-gray-300'}`}
                     />
-                    {errors.mobile && <p className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
+                    {errors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
                   </div>
                 </div>
               </div>
 
               {/* Email (optional) */}
               <div>
-                <label className="block text-xs text-gray-600 mb-1">Email <span className="text-gray-400">(Optional)</span></label>
-                <input
+                <label htmlFor="products-field-4" className="block text-xs text-gray-600 mb-1">Email <span className="text-gray-400">(Optional)</span></label>
+                <input id="products-field-4"
                   type="email"
                   placeholder="Enter Email Address"
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: '' })) }}
                   className={`w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-[#034DA2] ${errors.email ? 'border-red-400' : 'border-gray-300'}`}
                 />
-                {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+                {errors.email && <p role="alert" className="mt-1 text-xs text-red-500">{errors.email}</p>}
               </div>
 
               {/* Submit */}
@@ -256,7 +256,7 @@ const Products = () => {
               className="bg-white rounded-lg p-5 flex flex-col items-center text-center hover:shadow-xl transition-shadow border border-[#A8C4E8] cursor-pointer"
             >
               <div className="mb-4">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={product.image || placeholderImg} 
                   alt={product.name} 
                   className="h-40 w-auto mx-auto object-contain" 

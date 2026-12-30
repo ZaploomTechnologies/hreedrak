@@ -9,6 +9,7 @@ import {
   HiOutlineArrowTrendingUp,
 } from 'react-icons/hi2'
 import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 
 /* ── Palette & roles ─────────────────────────────────────────────
    PRIMARY  #034DA2  – section numbers, buttons, links, tags
@@ -46,8 +47,8 @@ const certs = [
     issuedBy: 'European Conformity',
     scope: 'Blood collection tubes and lab disposables meet EU safety, health, and environmental protection standards.',
     label: 'CE Marked',
-    logo: '/certificates/ce.png',
-    bgImg: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1_page-0001.jpg',
+    logo: '/certificates/ce.webp',
+    bgImg: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1_page-0001.webp',
     pdf: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1.pdf',
     filename: 'Hreedrak-CE-Certificate.pdf',
   },
@@ -57,8 +58,8 @@ const certs = [
     issuedBy: 'International Organization for Standardization',
     scope: 'Quality management processes for design, manufacture, and supply of blood collection products.',
     label: 'Certified 2015',
-    logo: '/certificates/iso-9001.png',
-    bgImg: '/certificates/iso-9001_page-0001.jpg',
+    logo: '/certificates/iso-9001.webp',
+    bgImg: '/certificates/iso-9001_page-0001.webp',
     pdf: '/certificates/iso-9001.pdf',
     filename: 'Hreedrak-ISO-9001-Certificate.pdf',
   },
@@ -68,8 +69,8 @@ const certs = [
     issuedBy: 'International Organization for Standardization',
     scope: 'Quality management system specific to medical devices, ensuring consistent safety and effectiveness.',
     label: 'Certified 2016',
-    logo: '/certificates/iso-13485.png',
-    bgImg: '/certificates/iso-13485-2016_page-0001.jpg',
+    logo: '/certificates/iso-13485.webp',
+    bgImg: '/certificates/iso-13485-2016_page-0001.webp',
     pdf: '/certificates/iso-13485-2016.pdf',
     filename: 'Hreedrak-ISO-13485-Certificate.pdf',
   },
@@ -79,8 +80,8 @@ const certs = [
     issuedBy: 'Directorate General of Health Services',
     scope: 'Ensuring the safety, efficacy and quality of medical devices manufactured and distributed in India.',
     label: 'Certified 2014',
-    logo: '/certificates/cdsco.png',
-    bgImg: '/certificates/CDSCO.jpg',
+    logo: '/certificates/cdsco.webp',
+    bgImg: '/certificates/cdsco-certificate.webp',
     pdf: '/certificates/cdsco.pdf',
     filename: 'Hreedrak-CDSCO-Certificate.pdf',
   },
@@ -330,11 +331,7 @@ const ContactSection = () => (
 const About = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <SEOMeta
-        title="About Us — Blood Collection Tube Manufacturer"
-        description="Learn about Hreedrak Bioscience Private Limited, a CDSCO-certified manufacturer of blood collection tubes in Surat, Gujarat. ISO 7 clean room, CE marked, ISO 9001 & 13485 certified."
-        canonical="/about"
-      />
+      <SEOMeta {...pages['/about']} canonical="/about" />
       {/* ── Hero Banner ── */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #034DA2 0%, #023585 55%, #231F20 100%)' }}>
         <div className="absolute top-0 right-0 w-72 h-72 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" style={{ backgroundColor: '#ffffff07' }} />
@@ -398,8 +395,8 @@ const About = () => {
                 className="relative group"
               >
                 <div className="absolute -inset-4 bg-[#034DA2]/5 rounded-[2rem] -rotate-2 scale-95 group-hover:rotate-0 transition-transform duration-500" />
-                <img
-                  src="/about_us_lab.png"
+                <img loading="lazy" decoding="async"
+                  src="/about_us_lab.webp"
                   alt="Modern Bioscience Laboratory"
                   className="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
                 />
@@ -416,8 +413,8 @@ const About = () => {
                 className="relative group order-2 lg:order-1"
               >
                 <div className="absolute -inset-4 bg-[#ED1B24]/5 rounded-[2rem] rotate-2 scale-95 group-hover:rotate-0 transition-transform duration-500" />
-                <img
-                  src="/Medical-innovation-in-action.png"
+                <img loading="lazy" decoding="async"
+                  src="/Medical-innovation-in-action.webp"
                   alt="Innovation in Action"
                   className="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
                 />
@@ -484,8 +481,8 @@ const About = () => {
                 className="relative group"
               >
                 <div className="absolute -inset-4 bg-[#00A650]/5 rounded-[2rem] -rotate-2 scale-95 group-hover:rotate-0 transition-transform duration-500" />
-                <img
-                  src="/Colorful-liquids-in-laboratory-test-tubes.png"
+                <img loading="lazy" decoding="async"
+                  src="/Colorful-liquids-in-laboratory-test-tubes.webp"
                   alt="Future of Diagnostics"
                   className="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
                 />
@@ -631,14 +628,14 @@ const About = () => {
                     <div className="relative h-80 bg-gray-50 flex items-center justify-center overflow-hidden border-b border-gray-100">
                       <div className="absolute inset-0 z-0 opacity-40 transition-all duration-1000 group-hover:scale-105 group-hover:opacity-60">
                         {cert.bgImg ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={cert.bgImg}
                             alt={`${cert.acronym} Certificate Preview`}
                             className="w-full h-full object-contain blur-[0.5px] brightness-100 p-4"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={cert.logo}
                               alt=""
                               className="w-20 h-20 object-contain opacity-20 grayscale"
@@ -659,7 +656,7 @@ const About = () => {
                     <div className="px-8 py-8 flex-1 flex flex-col items-center text-center">
                       {/* Logo and Labels moved here */}
                       <div className="w-20 h-20 rounded-full bg-white border-2 flex items-center justify-center mb-4 p-3 shadow-xl -mt-16 relative z-20 transition-transform duration-500 group-hover:scale-110" style={{ borderColor: PRIMARY }}>
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={cert.logo}
                           alt={`${cert.acronym} Logo`}
                           className="w-full h-full object-contain"

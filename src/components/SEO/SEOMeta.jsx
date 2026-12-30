@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 
-const BASE_URL = 'https://www.hreedrakbioscience.com'
-const DEFAULT_IMAGE = `${BASE_URL}/12577-comp-image.png`
+import { SITE_URL, DEFAULT_IMAGE, fullTitle as withBrand } from '../../data/seo'
 
 const SEOMeta = ({
   title,
@@ -9,18 +8,21 @@ const SEOMeta = ({
   canonical,
   ogImage = DEFAULT_IMAGE,
   structuredData = null,
+  noindex = false,
 }) => {
   const fullTitle = title
-    ? `${title} | Hreedrak Bioscience`
+    ? withBrand(title)
     : 'Hreedrak Bioscience Private Limited | Blood Collection Tube Manufacturer'
 
-  const fullCanonical = canonical ? `${BASE_URL}${canonical}` : BASE_URL
+  const fullCanonical = `${SITE_URL}${canonical || '/'}`
 
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={fullCanonical} />
+      {noindex
+        ? <meta name="robots" content="noindex" />
+        : <link rel="canonical" href={fullCanonical} />}
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />

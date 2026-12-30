@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { lazy, Suspense, useEffect } from 'react'
 import Layout from './components/Layout/Layout'
 
@@ -13,6 +13,8 @@ const OemServices = lazy(() => import('./pages/OemServices'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Catalogue = lazy(() => import('./pages/Catalogue'))
 const RequestQuote = lazy(() => import('./pages/RequestQuote'))
+const LegalPage = lazy(() => import('./pages/LegalPage'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
@@ -31,7 +33,7 @@ const App = () => {
     <BrowserRouter>
       <ScrollToTop />
       <Layout>
-        <Suspense fallback={<div className="min-h-[40vh]" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -45,8 +47,9 @@ const App = () => {
             <Route path="/catalogue" element={<Catalogue />} />
             <Route path="/request-quote" element={<RequestQuote />} />
 
-            {/* 404 Fallback - Redirect to home */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/privacy-policy" element={<LegalPage path="/privacy-policy" />} />
+            <Route path="/terms-and-conditions" element={<LegalPage path="/terms-and-conditions" />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>

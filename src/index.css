@@ -140,3 +140,17 @@ body {
 .zoom-in {
   animation-name: zoomIn;
 }
+
+/* Keyboard focus outline. Form fields keep their own focus border. */
+a:focus-visible,
+button:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 3px solid #034DA2 !important;
+  outline-offset: 2px;
+}
+
+/* Blue is hard to see on the dark footer and photo hero. */
+footer a:focus-visible,
+#hero a:focus-visible {
+  outline-color: #FDB813 !important;
+}

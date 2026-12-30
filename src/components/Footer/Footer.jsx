@@ -139,6 +139,10 @@ const Footer = () => {
               Developed &amp; Managed By Zaploom Technologies
             </p>
           </div>
+          <div className="flex gap-5">
+            <a href="/privacy-policy" className="text-gray-400 text-xs hover:text-[#FDB813] transition-colors">Privacy Policy</a>
+            <a href="/terms-and-conditions" className="text-gray-400 text-xs hover:text-[#FDB813] transition-colors">Terms and Conditions</a>
+          </div>
         </div>
       </div>
     </footer>

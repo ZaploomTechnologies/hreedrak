@@ -11,7 +11,7 @@ const testimonialsData = [
     isActive: true,
     order: 0,
     mediaType: 'image',
-    image: '/testimonial/images/jenish.PNG',
+    image: '/testimonial/images/jenish.webp',
     video: '',
   },
   {
@@ -23,7 +23,7 @@ const testimonialsData = [
     isActive: true,
     order: 1,
     mediaType: 'image',
-    image: '/testimonial/images/ram.PNG',
+    image: '/testimonial/images/ram.webp',
     video: '',
   },
   {
@@ -35,7 +35,7 @@ const testimonialsData = [
     isActive: true,
     order: 2,
     mediaType: 'image',
-    image: '/testimonial/images/ajay.PNG',
+    image: '/testimonial/images/ajay.webp',
     video: '',
   },
   {
@@ -47,7 +47,7 @@ const testimonialsData = [
     isActive: true,
     order: 3,
     mediaType: 'image',
-    image: '/testimonial/images/hitesh.PNG',
+    image: '/testimonial/images/hitesh.webp',
     video: '',
   },
   {
@@ -59,7 +59,7 @@ const testimonialsData = [
     isActive: true,
     order: 4,
     mediaType: 'image',
-    image: '/testimonial/images/dhruv.PNG',
+    image: '/testimonial/images/dhruv.webp',
     video: '',
   },
   {
@@ -71,7 +71,7 @@ const testimonialsData = [
     isActive: true,
     order: 5,
     mediaType: 'image',
-    image: '/testimonial/images/nikunj.PNG',
+    image: '/testimonial/images/nikunj.webp',
     video: '',
   },
   {
@@ -83,7 +83,7 @@ const testimonialsData = [
     isActive: true,
     order: 6,
     mediaType: 'image',
-    image: '/testimonial/images/brijesha.PNG',
+    image: '/testimonial/images/brijesha.webp',
     video: '',
   },
   {
@@ -95,7 +95,7 @@ const testimonialsData = [
     isActive: true,
     order: 7,
     mediaType: 'image',
-    image: '/testimonial/images/niket.PNG',
+    image: '/testimonial/images/niket.webp',
     video: '',
   },
   {
@@ -107,7 +107,7 @@ const testimonialsData = [
     isActive: true,
     order: 8,
     mediaType: 'image',
-    image: '/testimonial/images/mayank.PNG',
+    image: '/testimonial/images/mayank.webp',
     video: '',
   },
   {
@@ -119,7 +119,7 @@ const testimonialsData = [
     isActive: true,
     order: 9,
     mediaType: 'image',
-    image: '/testimonial/images/KapilSuare.png',
+    image: '/testimonial/images/KapilSuare.webp',
     video: '',
   },
 ];
@@ -255,7 +255,7 @@ const Testimonials = () => {
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-14 h-14 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border-2 border-green-50">
                           {item.image ? (
-                            <img 
+                            <img loading="lazy" decoding="async" 
                               src={item.image} 
                               alt={item.name} 
                               className="w-full h-full object-cover"

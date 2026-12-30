@@ -1,3 +1,5 @@
+import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { allProducts } from '../data/products'
@@ -114,6 +116,7 @@ const RequestQuote = () => {
   return (
     <>
       <main className="min-h-screen bg-[#EEF3FA]">
+      <SEOMeta {...pages['/request-quote']} canonical="/request-quote" />
 
         {/* Hero Banner */}
         <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #034DA2 0%, #023585 55%, #231F20 100%)' }}>
@@ -147,19 +150,19 @@ const RequestQuote = () => {
               <h2 className="text-lg font-extrabold text-[#231F20] mb-5 pb-3 border-b border-gray-100">Your Contact Details</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
-                  <input
+                  <label htmlFor="requestquote-field-1" className="block text-sm font-bold text-gray-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
+                  <input id="requestquote-field-1"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
                     className={`w-full border rounded px-3 py-2.5 text-base font-medium text-gray-800 outline-none focus:border-[#034DA2] transition-colors ${errors.name ? 'border-red-400' : 'border-gray-200'}`}
                   />
-                  {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+                  {errors.name && <p role="alert" className="mt-1 text-xs text-red-500">{errors.name}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Company / Hospital / Lab</label>
-                  <input
+                  <label htmlFor="requestquote-field-2" className="block text-sm font-bold text-gray-700 mb-1.5">Company / Hospital / Lab</label>
+                  <input id="requestquote-field-2"
                     name="company"
                     value={form.company}
                     onChange={handleChange}
@@ -168,8 +171,8 @@ const RequestQuote = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Email <span className="text-gray-400 font-normal">(Optional)</span></label>
-                  <input
+                  <label htmlFor="requestquote-field-3" className="block text-sm font-bold text-gray-700 mb-1.5">Email <span className="text-gray-400 font-normal">(Optional)</span></label>
+                  <input id="requestquote-field-3"
                     name="email"
                     type="email"
                     value={form.email}
@@ -177,12 +180,12 @@ const RequestQuote = () => {
                     placeholder="you@example.com"
                     className={`w-full border rounded px-3 py-2.5 text-base font-medium text-gray-800 outline-none focus:border-[#034DA2] transition-colors ${errors.email ? 'border-red-400' : 'border-gray-200'}`}
                   />
-                  {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+                  {errors.email && <p role="alert" className="mt-1 text-xs text-red-500">{errors.email}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Mobile <span className="text-red-500">*</span></label>
+                  <label htmlFor="requestquote-field-4" className="block text-sm font-bold text-gray-700 mb-1.5">Mobile <span className="text-red-500">*</span></label>
                   <div className="flex gap-2">
-                    <select
+                    <select aria-label="Country code"
                       name="countryCode"
                       value={form.countryCode}
                       onChange={handleChange}
@@ -193,20 +196,20 @@ const RequestQuote = () => {
                       ))}
                     </select>
                     <div className="flex-1">
-                      <input
+                      <input id="requestquote-field-4"
                         name="mobile"
                         value={form.mobile}
                         onChange={handleChange}
                         placeholder="Mobile number"
                         className={`w-full border rounded px-3 py-2.5 text-base font-medium text-gray-800 outline-none focus:border-[#034DA2] transition-colors ${errors.mobile ? 'border-red-400' : 'border-gray-200'}`}
                       />
-                      {errors.mobile && <p className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
+                      {errors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
                     </div>
                   </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Country</label>
-                  <input
+                  <label htmlFor="requestquote-field-5" className="block text-sm font-bold text-gray-700 mb-1.5">Country</label>
+                  <input id="requestquote-field-5"
                     name="country"
                     value={form.country}
                     onChange={handleChange}
@@ -234,22 +237,22 @@ const RequestQuote = () => {
                       className={`flex items-center gap-3 p-3 rounded-lg border transition-colors cursor-pointer ${checked ? 'border-[#034DA2] bg-[#EEF3FA]' : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50'}`}
                       onClick={() => toggleProduct(product.id)}
                     >
-                      <input
+                      <input aria-label={product.name}
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleProduct(product.id)}
                         onClick={(e) => e.stopPropagation()}
                         className="w-4 h-4 accent-[#034DA2] flex-shrink-0"
                       />
-                      <img src={product.image} alt={product.name} className="w-10 h-10 object-contain rounded border border-gray-100 bg-white flex-shrink-0" />
+                      <img loading="lazy" decoding="async" src={product.image} alt={product.name} className="w-10 h-10 object-contain rounded border border-gray-100 bg-white flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-[#231F20] leading-snug truncate">{product.name}</p>
                         <p className="text-xs text-gray-400 mt-0.5">MOQ: {product.moq}</p>
                       </div>
                       {checked && (
                         <div className="flex items-center gap-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
-                          <label className="text-xs text-gray-500 whitespace-nowrap">Qty:</label>
-                          <input
+                          <label htmlFor="requestquote-field-6" className="text-xs text-gray-500 whitespace-nowrap">Qty:</label>
+                          <input id="requestquote-field-6"
                             type="number"
                             min="1"
                             placeholder="0"
@@ -291,7 +294,7 @@ const RequestQuote = () => {
             {/* Message */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
               <h2 className="text-base font-bold text-[#231F20] mb-4 pb-3 border-b border-gray-100">Additional Requirements</h2>
-              <textarea
+              <textarea aria-label="Describe any special requirements, customisations, delivery location, or packaging preferences"
                 name="message"
                 value={form.message}
                 onChange={handleChange}

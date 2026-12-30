@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 import { motion } from 'framer-motion'
 
 const contactDetails = [
@@ -92,11 +93,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#EEF3FA]">
-      <SEOMeta
-        title="Contact Us — Get in Touch"
-        description="Contact Hreedrak Bioscience for blood collection tube enquiries. Phone: +91 98251 56800. Email: info@hreedrak.com. Based in Surat, Gujarat, India."
-        canonical="/contact"
-      />
+      <SEOMeta {...pages['/contact']} canonical="/contact" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #034DA2 0%, #023585 55%, #231F20 100%)' }}>
         <div className="absolute top-0 right-0 w-72 h-72 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" style={{ backgroundColor: '#ffffff07' }} />
@@ -230,10 +227,10 @@ const Contact = () => {
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">
+                      <label htmlFor="contact-field-1" className="block text-sm font-bold text-gray-700 mb-1.5">
                         Product / Service Looking for <span className="text-red-500">*</span>
                       </label>
-                      <input
+                      <input id="contact-field-1"
                         type="text"
                         name="product"
                         value={form.product}
@@ -241,14 +238,14 @@ const Contact = () => {
                         placeholder="Product / Service Looking for"
                         className={`w-full border rounded-lg px-4 py-3 text-base font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 transition-colors ${errors.product ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : 'border-gray-200 focus:border-[#034DA2] focus:ring-[#034DA2]'}`}
                       />
-                      {errors.product && <p className="mt-1 text-xs text-red-500">{errors.product}</p>}
+                      {errors.product && <p role="alert" className="mt-1 text-xs text-red-500">{errors.product}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">
+                      <label htmlFor="contact-field-2" className="block text-sm font-bold text-gray-700 mb-1.5">
                         Your Name <span className="text-red-500">*</span>
                       </label>
-                      <input
+                      <input id="contact-field-2"
                         type="text"
                         name="name"
                         value={form.name}
@@ -256,14 +253,14 @@ const Contact = () => {
                         placeholder="Your Name"
                         className={`w-full border rounded-lg px-4 py-3 text-base font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 transition-colors ${errors.name ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : 'border-gray-200 focus:border-[#034DA2] focus:ring-[#034DA2]'}`}
                       />
-                      {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+                      {errors.name && <p role="alert" className="mt-1 text-xs text-red-500">{errors.name}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">
+                      <label htmlFor="contact-field-3" className="block text-sm font-bold text-gray-700 mb-1.5">
                         Email <span className="text-gray-400 font-normal">(Optional)</span>
                       </label>
-                      <input
+                      <input id="contact-field-3"
                         type="email"
                         name="email"
                         value={form.email}
@@ -271,15 +268,15 @@ const Contact = () => {
                         placeholder="Email"
                         className={`w-full border rounded-lg px-4 py-3 text-base font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 transition-colors ${errors.email ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : 'border-gray-200 focus:border-[#034DA2] focus:ring-[#034DA2]'}`}
                       />
-                      {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+                      {errors.email && <p role="alert" className="mt-1 text-xs text-red-500">{errors.email}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">
+                      <label htmlFor="contact-field-4" className="block text-sm font-bold text-gray-700 mb-1.5">
                         Mobile <span className="text-red-500">*</span>
                       </label>
                       <div className="flex gap-2">
-                        <select
+                        <select aria-label="Country code"
                           name="countryCode"
                           value={form.countryCode}
                           onChange={handleChange}
@@ -290,7 +287,7 @@ const Contact = () => {
                           ))}
                         </select>
                         <div className="flex-1">
-                          <input
+                          <input id="contact-field-4"
                             type="tel"
                             name="mobile"
                             value={form.mobile}
@@ -298,16 +295,16 @@ const Contact = () => {
                             placeholder="Mobile"
                             className={`w-full border rounded-lg px-4 py-3 text-base font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 transition-colors ${errors.mobile ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : 'border-gray-200 focus:border-[#034DA2] focus:ring-[#034DA2]'}`}
                           />
-                          {errors.mobile && <p className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
+                          {errors.mobile && <p role="alert" className="mt-1 text-xs text-red-500">{errors.mobile}</p>}
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">
+                      <label htmlFor="contact-field-5" className="block text-sm font-bold text-gray-700 mb-1.5">
                         Enquiry Details <span className="text-red-500">*</span>
                       </label>
-                      <textarea
+                      <textarea id="contact-field-5"
                         name="enquiry"
                         value={form.enquiry}
                         onChange={handleChange}
@@ -315,7 +312,7 @@ const Contact = () => {
                         rows={4}
                         className={`w-full border rounded-lg px-4 py-3 text-base font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 transition-colors resize-none ${errors.enquiry ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : 'border-gray-200 focus:border-[#034DA2] focus:ring-[#034DA2]'}`}
                       />
-                      {errors.enquiry && <p className="mt-1 text-xs text-red-500">{errors.enquiry}</p>}
+                      {errors.enquiry && <p role="alert" className="mt-1 text-xs text-red-500">{errors.enquiry}</p>}
                     </div>
 
                     <div className="flex gap-3 pt-1">

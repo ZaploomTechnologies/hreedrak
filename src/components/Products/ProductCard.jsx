@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const placeholderImg = '/elementor-placeholder-image.png'
+const placeholderImg = '/elementor-placeholder-image.webp'
 
 /**
  * ProductCard component for the product list grid.
@@ -18,7 +18,7 @@ const ProductCard = ({ product }) => {
     >
       {/* Image Section - Shortened height for a more compact view */}
       <div className="aspect-[3/2] bg-white overflow-hidden flex items-center justify-center">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={product.image || placeholderImg} 
           alt={product.name} 
           className="w-full h-full object-cover"

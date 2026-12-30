@@ -6,8 +6,8 @@ const certs = [
     issuedBy: 'European Conformity',
     scope: 'Blood collection tubes and lab disposables meet EU safety, health, and environmental protection standards.',
     label: 'CE Marked',
-    logo: '/certificates/ce.png',
-    bgImg: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1_page-0001.jpg',
+    logo: '/certificates/ce.webp',
+    bgImg: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1_page-0001.webp',
     pdf: '/certificates/hreedrak-bioscience-pvt-ltd-ce-1.pdf',
     filename: 'Hreedrak-CE-Certificate.pdf',
   },
@@ -17,8 +17,8 @@ const certs = [
     issuedBy: 'International Organization for Standardization',
     scope: 'Quality management processes for design, manufacture, and supply of blood collection products.',
     label: 'Certified 2015',
-    logo: '/certificates/iso-9001.png',
-    bgImg: '/certificates/iso-9001_page-0001.jpg',
+    logo: '/certificates/iso-9001.webp',
+    bgImg: '/certificates/iso-9001_page-0001.webp',
     pdf: '/certificates/iso-9001.pdf',
     filename: 'Hreedrak-ISO-9001-Certificate.pdf',
   },
@@ -28,8 +28,8 @@ const certs = [
     issuedBy: 'International Organization for Standardization',
     scope: 'Quality management system specific to medical devices, ensuring consistent safety and effectiveness.',
     label: 'Certified 2016',
-    logo: '/certificates/iso-13485.png',
-    bgImg: '/certificates/iso-13485-2016_page-0001.jpg',
+    logo: '/certificates/iso-13485.webp',
+    bgImg: '/certificates/iso-13485-2016_page-0001.webp',
     pdf: '/certificates/iso-13485-2016.pdf',
     filename: 'Hreedrak-ISO-13485-Certificate.pdf',
   },
@@ -39,8 +39,8 @@ const certs = [
     issuedBy: 'Directorate General of Health Services',
     scope: 'Ensuring the safety, efficacy and quality of medical devices manufactured and distributed in India.',
     label: 'Certified 2014',
-    logo: '/certificates/cdsco.png',
-    bgImg: '/certificates/CDSCO.jpg',
+    logo: '/certificates/cdsco.webp',
+    bgImg: '/certificates/cdsco-certificate.webp',
     pdf: '/certificates/cdsco.pdf',
     filename: 'Hreedrak-CDSCO-Certificate.pdf',
   },
@@ -94,14 +94,14 @@ const Certificates = () => {
                 <div className="relative h-80 bg-gray-50 flex items-center justify-center overflow-hidden border-b border-gray-100">
                   <div className="absolute inset-0 z-0 opacity-40 transition-all duration-1000 group-hover:scale-105 group-hover:opacity-60">
                     {cert.bgImg ? (
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={cert.bgImg} 
                         alt={`${cert.acronym} Certificate Preview`} 
                         className="w-full h-full object-contain blur-[0.5px] brightness-100 p-4"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                        <img 
+                        <img loading="lazy" decoding="async" 
                           src={cert.logo} 
                           alt="" 
                           className="w-20 h-20 object-contain opacity-20 grayscale"
@@ -121,7 +121,7 @@ const Certificates = () => {
                 <div className="px-8 py-8 flex-1 flex flex-col items-center text-center">
                   {/* Logo and Labels moved here */}
                   <div className="w-20 h-20 rounded-full bg-white border-2 flex items-center justify-center mb-4 p-3 shadow-xl -mt-16 relative z-20 transition-transform duration-500 group-hover:scale-110" style={{ borderColor: '#034DA2' }}>
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={cert.logo} 
                       alt={`${cert.acronym} Logo`} 
                       className="w-full h-full object-contain"

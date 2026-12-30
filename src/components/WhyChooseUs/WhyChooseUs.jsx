@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
-import collectionImg from '../../assets/why-choose-us/collection.jpg'
-import integrityImg from '../../assets/why-choose-us/integrity.png'
-import resultsImg from '../../assets/why-choose-us/results.png'
+import collectionImg from '../../assets/why-choose-us/collection.webp'
+import integrityImg from '../../assets/why-choose-us/integrity.webp'
+import resultsImg from '../../assets/why-choose-us/results.webp'
 
 const cards = [
   {
@@ -54,7 +54,7 @@ const WhyChooseUs = () => {
             >
               {/* Image Container */}
               <div className="relative h-64 overflow-hidden p-3 bg-[#f1f5f4]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={card.image}
                   alt={card.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 rounded-sm shadow-inner"

@@ -1,4 +1,5 @@
 import SEOMeta from '../components/SEO/SEOMeta'
+import { pages } from '../data/seo'
 import Hero from '../components/Hero/Hero'
 import About from '../components/About/About'
 import Products from '../components/Products/Products'
@@ -11,11 +12,7 @@ import Solutions from '../components/Solutions/Solutions'
 const Home = () => {
   return (
     <>
-      <SEOMeta
-        title="Blood Collection Tube Manufacturer in India"
-        description="Hreedrak Bioscience — CDSCO certified manufacturer of vacuum and non-vacuum blood collection tubes. ISO 9001:2015, ISO 13485:2016 certified. Based in Surat, Gujarat. OEM available."
-        canonical="/"
-      />
+      <SEOMeta {...pages['/']} canonical="/" />
       <Hero />
       <About />
       <Products />
@@ -27,7 +24,7 @@ const Home = () => {
 
       {/* WhatsApp Floating Button */}
       <a
-        href={`https://wa.me/919825156800?text=${encodeURIComponent('Hello! I found your website https://www.hreedrakbioscience.in and am interested in your products.')}`}
+        href={`https://wa.me/919825156800?text=${encodeURIComponent('Hello! I found your website https://hreedrak.com and am interested in your products.')}`}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-[#00A650] hover:bg-[#008040] rounded-full flex items-center justify-center shadow-lg transition-colors"

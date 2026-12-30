@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
-const slides = ['/hero_banner_1.png', '/hero_banner_2.png']
+const slides = ['/hero_banner_1.webp', '/hero_banner_2.webp']
 
 const Hero = () => {
   const [current, setCurrent] = useState(0)
@@ -23,6 +23,7 @@ const Hero = () => {
         <img
           key={src}
           src={src}
+          fetchPriority={i === 0 ? 'high' : 'low'}
           alt=""
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === current ? 'opacity-100' : 'opacity-0'}`}
         />
